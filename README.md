@@ -37,10 +37,11 @@ public pages, `404.html`, `sitemap.xml` and `robots.txt`, using only the Python
 standard library. Serve the repository using a static web server for local use.
 Managed workspace QA uses `sites-preview` and the ignored `dist/` mirror.
 
-The four legacy 1200 × 630 JPEG sharing images match each language and page.
-To regenerate these optional artwork assets, run `python3 build_social.py` in an
-environment with fontTools and FFmpeg/librsvg. Normal HTML builds use the committed
-JPEGs and do not require those optional dependencies.
+The four 1200 × 630 sharing cards are PNG exports of the editable
+[Hudeplay Figma artwork](https://www.figma.com/design/s1Qo4gY8nPGgGUMKlk1T7Y).
+Export each named frame at 1× to the matching path in `assets/social/`.
+The older JPEG files and `build_social.py` belong to the previous design.
+The hero uses the local files `assets/horizon.png` and `assets/hude.svg`.
 
 ## SEO
 
@@ -95,7 +96,7 @@ node --check assets/utopia-implants/implants-en.js
 
 `check_site.py` checks all seven HTML files, local assets/links, anchors, heading
 counts, language metadata and the implant-only demonstration. `check_seo.py`
-checks distinct metadata, reciprocal language pairs, actual JPEG dimensions,
+checks distinct metadata, reciprocal language pairs, actual PNG dimensions,
 JSON-LD/CSP compatibility, canonical sitemap contents, noindex exclusions and
 the default-open state of both galleries. Browser QA covers the gallery toggles,
 image viewer, contacts, privacy controls, language navigation, implant editing,

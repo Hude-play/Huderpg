@@ -62,25 +62,12 @@ class Head(HTMLParser):
         return {a.get('hreflang', ''): a['href'] for a in self.links if a.get('rel') == rel}
 
 
-def jpeg_dimensions(path):
-    """Read the JPEG frame header without decoding images or adding dependencies."""
-    data = path.read_bytes()
-    assert data[:2] == b'\xff\xd8', (path, 'not a JPEG')
-    offset = 2
-    while offset < len(data):
-        assert data[offset] == 0xff
-        while data[offset] == 0xff:
-            offset += 1
-        marker = data[offset]
-        offset += 1
-        if marker in (0xd8, 0xd9) or 0xd0 <= marker <= 0xd7:
-            continue
-        size = struct.unpack('>H', data[offset:offset+2])[0]
-        if marker in (0xc0, 0xc1, 0xc2):
-            height, width = struct.unpack('>HH', data[offset+3:offset+7])
-            return width, height
-        offset += size
-    raise AssertionError((path, 'missing JPEG frame header'))
+def png_dimensions(path):
+    """Read the signature and IHDR from a PNG sharing card."""
+    with path.open('rb') as stream:
+        header = stream.read(24)
+    assert header[:8] == bytes.fromhex('89504e470d0a1a0a') and header[12:16] == b'IHDR', path
+    return struct.unpack('>II', header[16:24])
 
 
 pages = {path: Head((ROOT / path).read_text()) for path in PUBLIC}
@@ -103,7 +90,8 @@ for path, page in pages.items():
     assert page.meta['og:image:width'] == '1200' and page.meta['og:image:height'] == '630'
     image_path = ROOT / page.meta['og:image'].removeprefix(BASE)
     assert page.meta['og:image'].startswith(BASE) and image_path.is_file()
-    assert jpeg_dimensions(image_path) == (1200, 630)
+    assert page.meta['og:image:type'] == 'image/png'
+    assert png_dimensions(image_path) == (1200, 630)
     alternates = page.link_map('alternate')
     assert set(alternates) == {'en', 'pt-BR', 'x-default'}
     assert alternates[lang] == url and alternates['x-default'] == alternates['en']

@@ -183,7 +183,7 @@
 .service-summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:24px;font:inherit;letter-spacing:normal;text-wrap:initial}
 .service-row[open] .service-plus:after{transform:rotate(0)}
 @media(max-width:760px){.service-summary{gap:16px}}
-@media(max-width:360px){.wordmark{font-size:36px}.brand-character{width:40px;height:40px}.languages a{min-width:40px;min-height:44px}}
+@media(max-width:360px){.wordmark{font-size:36px}.languages a{min-width:40px;min-height:44px}}
 
 /* Hudeplay • creator home */
 :root{--paper:#100e19;--night:#0d0b14;--surface:#1c172b;--rule:#383049;--ink:#fff9f3;--muted:#c9c1d9;--violet:#d29aff;--gold:#ffda80;--radius:16px;--max:1200px}

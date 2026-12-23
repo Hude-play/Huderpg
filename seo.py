@@ -14,8 +14,8 @@ META = {
                  'Tabletop RPG videos, custom character sheets and original game systems by Hudeplay. Try the Utopia implant map and message me for a quote.'),
         'case': ('Web Character Sheets for Your RPG — Hudeplay',
                  'A character sheet that feels like your RPG, right in your browser. Explore Hudeplay’s web sheets and try the interactive UTOPIA implant map.'),
-        'image_alt': 'Hudeplay: custom character sheets and original RPG systems, with examples from the portfolio.',
-        'case_image_alt': 'Hudeplay web character sheets, with an example implant sheet from UTOPIA.',
+        'image_alt': 'Hudeplay — Videos, sheets and RPG systems.',
+        'case_image_alt': 'Hudeplay — Utopia web sheets and implant map.',
         'home_name': 'Home', 'case_name': 'Web character sheets',
     },
     'pt': {
@@ -23,8 +23,8 @@ META = {
                  'Vídeos de RPG de mesa, fichas automáticas e sistemas personalizados do Hudeplay. Teste a ficha web de Utopia e peça um orçamento por mensagem.'),
         'case': ('Fichas Web Personalizadas para seu RPG — Hudeplay',
                  'Uma ficha com a cara do seu RPG, direto no navegador. Conheça as fichas web do Hudeplay e experimente o mapa de implantes interativo de UTOPIA.'),
-        'image_alt': 'Hudeplay: fichas personalizadas e sistemas autorais de RPG, com exemplos do portfólio.',
-        'case_image_alt': 'Fichas web do Hudeplay, com um exemplo de ficha de implantes de UTOPIA.',
+        'image_alt': 'Hudeplay — Vídeos, fichas e sistemas de RPG.',
+        'case_image_alt': 'Hudeplay — Fichas web e mapa de implantes de Utopia.',
         'home_name': 'Início', 'case_name': 'Fichas web',
     },
 }
@@ -35,7 +35,7 @@ def page_url(key, case=False):
 
 
 def sharing_image(key, case=False):
-    return BASE + f'assets/social/{"web-sheets" if case else "portfolio"}-{key}.jpg'
+    return BASE + f'assets/social/{"web-sheets" if case else "portfolio"}-{key}.png'
 
 
 def structured_data(key, case=False):
@@ -104,7 +104,7 @@ def metadata(key, case=False, not_found=False):
 <meta property="og:locale" content="{locale}">
 <meta property="og:locale:alternate" content="{alternate_locale}">
 <meta property="og:image" content="{image}">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(image_alt)}">
