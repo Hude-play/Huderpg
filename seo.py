@@ -14,8 +14,8 @@ META = {
                  'Tabletop RPG videos, custom character sheets and original game systems by Hudeplay. Try the Utopia implant map and message me for a quote.'),
         'case': ('Web Character Sheets for Your RPG — Hudeplay',
                  'A character sheet that feels like your RPG, right in your browser. Explore Hudeplay’s web sheets and try the interactive UTOPIA implant map.'),
-        'image_alt': 'Hudeplay — Videos, sheets and RPG systems.',
-        'case_image_alt': 'Hudeplay — Utopia web sheets and implant map.',
+        'image_alt': 'Hudeplay — Tabletop RPG videos, sheets and systems. Two character sheets over a celestial map.',
+        'case_image_alt': 'Hudeplay — Utopia Neural web sheets. The implant map over Tokyo at night.',
         'home_name': 'Home', 'case_name': 'Web character sheets',
     },
     'pt': {
@@ -23,8 +23,8 @@ META = {
                  'Vídeos de RPG de mesa, fichas automáticas e sistemas personalizados do Hudeplay. Teste a ficha web de Utopia e peça um orçamento por mensagem.'),
         'case': ('Fichas Web Personalizadas para seu RPG — Hudeplay',
                  'Uma ficha com a cara do seu RPG, direto no navegador. Conheça as fichas web do Hudeplay e experimente o mapa de implantes interativo de UTOPIA.'),
-        'image_alt': 'Hudeplay — Vídeos, fichas e sistemas de RPG.',
-        'case_image_alt': 'Hudeplay — Fichas web e mapa de implantes de Utopia.',
+        'image_alt': 'Hudeplay — Vídeos, fichas e sistemas de RPG de mesa. Duas fichas sobre um mapa celeste.',
+        'case_image_alt': 'Hudeplay — Fichas web de Utopia Neural. O mapa de implantes sobre Tóquio à noite.',
         'home_name': 'Início', 'case_name': 'Fichas web',
     },
 }
@@ -35,7 +35,7 @@ def page_url(key, case=False):
 
 
 def sharing_image(key, case=False):
-    return BASE + f'assets/social/{"web-sheets" if case else "portfolio"}-{key}.png'
+    return BASE + f'assets/social/{"web-sheets" if case else "portfolio"}-{key}-v3.png'
 
 
 def structured_data(key, case=False):

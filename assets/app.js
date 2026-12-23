@@ -63,26 +63,3 @@ window.addEventListener('hashchange', () => openGallery(location.hash));
 document.querySelectorAll('.project-paths a, .jump a').forEach(link => {
  link.addEventListener('click', () => openGallery(link.hash));
 });
-
-const roller = document.querySelector('[data-roll-hude]');
-if (roller) {
- const result = roller.parentElement.querySelector('output');
- const art = roller.querySelector('img');
- const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- let hideResult;
- roller.hidden = false;
- roller.addEventListener('click', () => {
-  const value = Math.floor(Math.random() * 20) + 1;
-  result.textContent = '1d20 → ' + value + (value === 20 ? ' ✦' : '');
-  clearTimeout(hideResult);
-  hideResult = setTimeout(() => { result.textContent = ''; }, 4800);
-  if (!reduced.matches && art.animate) {
-   art.animate([
-    { transform: 'translateY(0) rotate(5deg)' },
-    { transform: 'translateY(4px) scale(1.08,.9)' },
-    { transform: 'translateY(-20px) rotate(-12deg)' },
-    { transform: 'translateY(0) rotate(5deg)' }
-   ], { duration: 420, easing: 'ease-out' });
-  }
- });
-}

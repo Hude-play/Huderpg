@@ -9,7 +9,7 @@ from seo import metadata, write_discovery_files
 ROOT=Path(__file__).parent
 BASE='https://harley-aguilar.github.io/Huderpg/'
 IG='https://www.instagram.com/_huderpg_/'
-VERSION='hudeplay-2'
+VERSION='hudeplay-3'
 
 def arrow(direction='up'):
     path='M5 19 19 5M5 5h14v14' if direction=='up' else 'M5 12h14m-6-6 6 6-6 6'
@@ -118,13 +118,8 @@ def home(key):
         <a class="watch" href="https://www.tiktok.com/@hudeplay" target="_blank" rel="noopener noreferrer">{social_icon('TikTok')}{c['videos']}{arrow()}</a>
       </div>
     </div>
-    <div class="companion">
-      <button type="button" data-roll-hude hidden aria-label="{c['roll']}">
-        <img src="{pre}assets/hude.svg" width="376" height="488" alt="" fetchpriority="high">
-        <span class="roll-label">{c['roll']}</span>
-      </button>
-      <noscript><img src="{pre}assets/hude.svg" width="188" height="244" alt="Hude"></noscript>
-      <output aria-live="polite" aria-atomic="true"></output>
+    <div class="companion" aria-hidden="true">
+      <img src="{pre}assets/hude.svg" width="376" height="488" alt="" fetchpriority="high">
     </div>
   </div>
 </section>

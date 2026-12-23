@@ -15,9 +15,8 @@ Both sheet and system galleries start **open** on each new page load. Visitors
 can independently collapse/reopen either section, including using the keyboard.
 The sheet gallery has three artworks; the system gallery has seven, with combat
 specializations last. Artwork links support a full-size viewer, zoom and keyboard
-navigation. The hero links to @hudeplay on TikTok. The mascot rolls a d20 on demand,
-respects reduced motion and announces the roll to screen readers. The three
-project cards link to both galleries and the interactive UTOPIA demo.
+navigation. The hero links to @hudeplay on TikTok. The mascot is decorative and
+respects the visitor’s reduced-motion setting. The three project cards link to both galleries and the interactive UTOPIA demo.
 
 ## Edit and build
 
@@ -29,19 +28,26 @@ project cards link to both galleries and the interactive UTOPIA demo.
 - `assets/style.css`: dark-only design, nonbinary purple, Squartiqa display
   type and self-hosted Chakra Petch Medium/Bold. The OFL license for Chakra
   Petch is included; Squartiqa was supplied by the owner.
-- `assets/app.js`: privacy notice, dockable/focused contact dialog, image viewer,
-  embedded-demo resizing and the mascot die roll.
+- `assets/app.js`: privacy notice, dockable/focused contact dialog, image viewer
+  and embedded-demo resizing.
 
 Use Python 3.12 or later. Run `python3 build.py` after template, copy or SEO edits. This generates the four
 public pages, `404.html`, `sitemap.xml` and `robots.txt`, using only the Python
 standard library. Serve the repository using a static web server for local use.
 Managed workspace QA uses `sites-preview` and the ignored `dist/` mirror.
 
-The four 1200 × 630 sharing cards are PNG exports of the editable
-[Hudeplay Figma artwork](https://www.figma.com/design/s1Qo4gY8nPGgGUMKlk1T7Y).
-Export each named frame at 1× to the matching path in `assets/social/`.
-The older JPEG files and `build_social.py` belong to the previous design.
-The hero uses the local files `assets/horizon.png` and `assets/hude.svg`.
+## Image sources
+
+The home page uses the existing `assets/horizon.png` and `assets/hude.svg`.
+The two new backgrounds and four sharing cards use these sources:
+
+- `assets/atlas.webp` uses [Frederik de Wit’s celestial map, 1670](https://commons.wikimedia.org/wiki/File:Planisph%C3%A6ri_c%C5%93leste.jpg), public domain.
+- `assets/tokyo.webp` uses [Tokyo at night, Walkerssk, March 2017](https://commons.wikimedia.org/wiki/File:Illuminated_buildings_and_Tokyo_Tower_at_night_-_Cityscape_in_Minato-ku%2C_Tokyo_%282017-03_by_Walkerssk_%40Pixabay_2138168%29.jpg), CC0.
+- Both backgrounds were cropped, resized, sharpened and color graded. The portfolio cards use the existing character and Yin/Yang sheets. The web cards use a color treatment of the original implant map. The lettering uses the bundled Chakra Petch fonts.
+
+The 1200 × 630 PNG files in `assets/social/` ending in `-v3.png` are the current
+English and Portuguese sharing cards. The [earlier Figma artwork](https://www.figma.com/design/s1Qo4gY8nPGgGUMKlk1T7Y)
+and `build_social.py` belong to previous designs.
 
 ## SEO
 
