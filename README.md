@@ -1,6 +1,6 @@
-# Huderpg — official portfolio
+# Hudeplay — tabletop RPG portfolio
 
-Hude’s bilingual portfolio for custom automated RPG character sheets, original
+Hudeplay’s bilingual portfolio for tabletop RPG videos, automated sheets, original
 tabletop RPG systems and web character sheets. Published by GitHub Pages from
 `main`, repository root; `.nojekyll` preserves the buildless static output.
 
@@ -15,9 +15,9 @@ Both sheet and system galleries start **open** on each new page load. Visitors
 can independently collapse/reopen either section, including using the keyboard.
 The sheet gallery has three artworks; the system gallery has seven, with combat
 specializations last. Artwork links support a full-size viewer, zoom and keyboard
-navigation. The animated profile character appears before the Hude wordmark,
-inside a violet frame, with moving paper clipped to its silhouette. Clicking it
-pauses/resumes the animation; reduced-motion preferences start it paused.
+navigation. The hero links to @hudeplay on TikTok. The mascot rolls a d20 on demand,
+respects reduced motion and announces the roll to screen readers. The three
+project cards link to both galleries and the interactive UTOPIA demo.
 
 ## Edit and build
 
@@ -30,17 +30,18 @@ pauses/resumes the animation; reduced-motion preferences start it paused.
   type and self-hosted Chakra Petch Medium/Bold. The OFL license for Chakra
   Petch is included; Squartiqa was supplied by the owner.
 - `assets/app.js`: privacy notice, dockable/focused contact dialog, image viewer,
-  embedded-demo resizing and character-animation controls.
+  embedded-demo resizing and the mascot die roll.
 
-Run `python3 build.py` after template, copy or SEO edits. This generates the four
+Use Python 3.12 or later. Run `python3 build.py` after template, copy or SEO edits. This generates the four
 public pages, `404.html`, `sitemap.xml` and `robots.txt`, using only the Python
 standard library. Serve the repository using a static web server for local use.
 Managed workspace QA uses `sites-preview` and the ignored `dist/` mirror.
 
-The four committed 1200 × 630 JPEG sharing images match each language and page.
-To regenerate these optional artwork assets, run `python3 build_social.py` in an
-environment with fontTools and FFmpeg/librsvg. Normal HTML builds use the committed
-JPEGs and do not require those optional dependencies.
+The four 1200 × 630 sharing cards are PNG exports of the editable
+[Hudeplay Figma artwork](https://www.figma.com/design/s1Qo4gY8nPGgGUMKlk1T7Y).
+Export each named frame at 1× to the matching path in `assets/social/`.
+The older JPEG files and `build_social.py` belong to the previous design.
+The hero uses the local files `assets/horizon.png` and `assets/hude.svg`.
 
 ## SEO
 
@@ -74,7 +75,7 @@ Contact buttons offer email, Instagram, TikTok and the owner-provided Discord
 profile. The contact panel can stay at the side or become a focused modal.
 External links use `noopener noreferrer`, and pages declare `no-referrer`.
 
-The bilingual privacy notice stores only its dismissal flag in this tab’s
+The bilingual footer privacy notice stores only its dismissal flag in this tab’s
 `sessionStorage`. It explains GitHub Pages security IP logs and external-service
 policies and can be reopened from the footer. Demo input is escaped before being
 rendered as HTML. Parent pages restrict sources to the site through a meta CSP;
@@ -95,7 +96,7 @@ node --check assets/utopia-implants/implants-en.js
 
 `check_site.py` checks all seven HTML files, local assets/links, anchors, heading
 counts, language metadata and the implant-only demonstration. `check_seo.py`
-checks distinct metadata, reciprocal language pairs, actual JPEG dimensions,
+checks distinct metadata, reciprocal language pairs, actual PNG dimensions,
 JSON-LD/CSP compatibility, canonical sitemap contents, noindex exclusions and
 the default-open state of both galleries. Browser QA covers the gallery toggles,
 image viewer, contacts, privacy controls, language navigation, implant editing,
