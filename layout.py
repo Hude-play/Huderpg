@@ -9,7 +9,7 @@ from seo import metadata, write_discovery_files
 ROOT=Path(__file__).parent
 BASE='https://harley-aguilar.github.io/Huderpg/'
 IG='https://www.instagram.com/_huderpg_/'
-VERSION='official-1'
+VERSION='hudeplay-2'
 
 def arrow(direction='up'):
     path='M5 19 19 5M5 5h14v14' if direction=='up' else 'M5 12h14m-6-6 6 6-6 6'
@@ -29,7 +29,7 @@ def social_icon(name):
     return '<svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>'
 
 def logo(home='./',key='en',prefix=''):
-    return f'<div class="brand-lockup"><button class="brand-character" type="button" data-character-toggle aria-label="{'Pausar animação' if key=='pt' else 'Pause animation'}" data-play-label="{'Reproduzir animação' if key=='pt' else 'Play animation'}" data-pause-label="{'Pausar animação' if key=='pt' else 'Pause animation'}"><span class="character-cutout"><video data-character-video muted playsinline loop preload="metadata" poster="{prefix}assets/character/poster.jpg" width="320" height="310" aria-hidden="true"><source src="{prefix}assets/character/paper.mp4" type="video/mp4"></video></span><svg class="character-status" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12m6-12v12"/></svg></button><a class="wordmark" href="{home}" aria-label="{'Hude — Início' if key=='pt' else 'Hude — Home'}">hude<span class="logo-dot">.</span></a></div>'
+    return f'''<a class="brand-lockup" href="{home}" aria-label="Hudeplay — {'Início' if key=='pt' else 'Home'}"><img src="{prefix}assets/hude.svg" width="38" height="49" alt=""><span class="wordmark">hude<em>play</em></span></a>'''
 
 def btn(text,url,outline=False):
     ext=' target="_blank" rel="noopener noreferrer"' if url.startswith('https://') else ''
@@ -41,7 +41,7 @@ def languages(key,case=False):
 
 def header(key,case=False):
     d=D[key];c=COPY[key];home='../' if case else './'
-    return f'''<header class="site-header" id="top"><div class="nav wrap">{logo(home,key,'../../' if case and key=='pt' else '../' if case or key=='pt' else '')}{languages(key,case)}<a class="nav-contact" href="mailto:huderpg@gmail.com" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog"><span>{c['start']}</span>{arrow()}</a></div></header>'''
+    return f'''<header class="site-header" id="top"><div class="nav wrap">{logo(home,key,'../../' if case and key=='pt' else '../' if case or key=='pt' else '')}<nav class="jump" aria-label="{'Navegação principal' if key=='pt' else 'Main navigation'}"><a href="{home}#work">{'Projetos' if key=='pt' else 'Projects'}</a><a href="{home}#sheets">{'Fichas' if key=='pt' else 'Sheets'}</a><a href="{home}#systems">{'Sistemas' if key=='pt' else 'Systems'}</a><a href="{home}#profiles">{'Redes' if key=='pt' else 'Socials'}</a></nav>{languages(key,case)}<a class="nav-contact" href="mailto:huderpg@gmail.com" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog"><span>{c['start']}</span>{arrow()}</a></div></header>'''
 
 def head(key,prefix='',case=False,not_found=False):
     d=D[key]
@@ -49,9 +49,9 @@ def head(key,prefix='',case=False,not_found=False):
     script_policy="'self'"+(" 'sha256-"+schema_hash+"'" if schema_hash else '')
     policy="default-src 'none'; script-src "+script_policy+"; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'; media-src 'self'"
     return f'''<!doctype html><html lang="{d['lang']}" prefix="og: https://ogp.me/ns#"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141116"><meta name="color-scheme" content="dark">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{policy}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e19"><meta name="color-scheme" content="dark">
 {seo_html}
-<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="{prefix}assets/hude.svg">
 <link rel="preload" href="{prefix}assets/fonts/squartiqa-4f.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="{prefix}assets/fonts/chakra-petch-500.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="{prefix}assets/style.css?v={VERSION}"><script src="{prefix}assets/app.js?v={VERSION}" defer></script></head><body><a class="skip" href="#main">{d['skip']}</a>'''
@@ -67,7 +67,7 @@ def project_art(key,prefix=''):
 
 def footer(key,home='index.html'):
     d=D[key];c=COPY[key]
-    return f'<div class="footer-bottom wrap"><span class="mono">© 2026 HUDE · {d["country"]}</span><a class="privacy-link" href="#privacy-notice" data-open-privacy>{"Privacidade" if key=="pt" else "Privacy"}</a><a href="#top">{c["backTop"]}{arrow()}</a></div></footer>'+privacy_notice(key)+contact_dialog(key)+image_dialog(key)+'</body></html>'
+    return f'<div class="footer-bottom wrap"><span class="mono">© 2026 HUDEPLAY · {d["country"]}</span><a class="privacy-link" href="#privacy-notice" data-open-privacy>{"Privacidade" if key=="pt" else "Privacy"}</a><a href="#top">{c["backTop"]}{arrow()}</a></div></footer>'+privacy_notice(key)+contact_dialog(key)+image_dialog(key)+'</body></html>'
 
 def privacy_notice(key):
     pt=key=='pt'
@@ -104,19 +104,45 @@ def image_dialog(key):
 
 def home(key):
     d=D[key];c=COPY[key];pre='../' if key=='pt' else ''
-    tags=''.join(f'<span>{t}</span>' for t in c['tags'])
     rows=''.join(f'<details class="service-row" id="{"sheets" if i==1 else "systems"}" open><summary aria-labelledby="{'sheets' if i==1 else 'systems'}-title" aria-describedby="{'sheets' if i==1 else 'systems'}-tag"><h2 class="service-summary"><span class="service-name"><span class="service-title" id="{'sheets' if i==1 else 'systems'}-title">{title}</span> <small class="mono" id="{'sheets' if i==1 else 'systems'}-tag">{tag}</small></span><span class="service-plus" aria-hidden="true"></span></h2></summary><div class="service-body"><div class="service-intro"><p>{desc}</p><a class="text-link" href="mailto:huderpg@gmail.com" data-open-contact aria-haspopup="dialog" aria-controls="contact-dialog"><span>{c["start"]}</span>{arrow()}</a></div>{image_gallery(key,"sheets" if i==1 else "systems",pre)}</div></details>' for i,(title,tag,desc) in enumerate(c['serviceRows'],1))
     socials=''.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer"><span class="profile-label">{social_icon(name)}<span>{name}<small>{handle}</small></span></span>{arrow()}</a>' for name,handle,url in [('YouTube','@Hudezin','https://www.youtube.com/@Hudezin'),('Instagram','@_huderpg_',IG),('TikTok','@hudeplay','https://www.tiktok.com/@hudeplay')])
     return head(key,pre)+header(key)+f'''<main id="main">
-<section class="hero wrap"><div class="hero-top mono"><span class="availability"><i></i>{c['availability']}</span></div><div class="hero-grid"><h1>{c['hero']}</h1><div class="hero-intro"><p>{c['intro']}</p><a class="text-link" href="#work"><span>{c['work']}</span>{arrow('right')}</a></div></div></section>
-<section class="selected-work wrap" id="work" aria-label="{d['nav'][0]}"><a class="project-stage" href="projects/utopia.html" aria-label="{c['stage']}">{project_art(key,pre)}</a><article class="project-caption"><h2>{c['caseTitle']}</h2><p class="project-description">{c['caseDescription']}</p><div class="project-meta"><div class="project-tags mono">{tags}</div><a class="text-link" href="projects/utopia.html"><span>{c['viewCase']}</span>{arrow()}</a></div><span class="project-disclosure mono">{c['designStudy']}</span></article></section>
+<section class="adventure" aria-labelledby="creator">
+  <div class="intro-wrap wrap">
+    <div class="creator-copy">
+      <p class="kicker"><span aria-hidden="true">✦</span> {c['role']} <span aria-hidden="true">✦</span></p>
+      <h1 id="creator">Hude<em>play</em></h1>
+      <p class="bio">{c['intro']}</p>
+      <div class="routes">
+        <a class="quest" href="#work">{c['work']}{arrow('right')}</a>
+        <a class="watch" href="https://www.tiktok.com/@hudeplay" target="_blank" rel="noopener noreferrer">{social_icon('TikTok')}{c['videos']}{arrow()}</a>
+      </div>
+    </div>
+    <div class="companion">
+      <button type="button" data-roll-hude hidden aria-label="{c['roll']}">
+        <img src="{pre}assets/hude.svg" width="376" height="488" alt="" fetchpriority="high">
+        <span class="roll-label">{c['roll']}</span>
+      </button>
+      <noscript><img src="{pre}assets/hude.svg" width="188" height="244" alt="Hude"></noscript>
+      <output aria-live="polite" aria-atomic="true"></output>
+    </div>
+  </div>
+</section>
+<section class="work-index wrap" id="work" aria-labelledby="project-heading">
+  <div class="work-head"><h2 id="project-heading"><span aria-hidden="true">✦</span> {c['projects']}</h2><span class="availability"><i></i>{c['availability']}</span></div>
+  <div class="project-paths">
+    <a href="#sheets"><div class="scene sheets-scene"><img src="{pre}assets/gallery/ficha-personagem-thumb.webp" alt=""><img src="{pre}assets/gallery/ficha-yin-yang-thumb.webp" alt=""></div><h3>{c['sheetCard']}{arrow('right')}</h3><p>{c['sheetLine']}</p></a>
+    <a href="#systems"><div class="scene world-scene"><img src="{pre}assets/gallery/utopia-capa-thumb.webp" alt=""></div><h3>{c['systemCard']}{arrow('right')}</h3><p>{c['systemLine']}</p></a>
+    <a href="projects/utopia.html#demo"><div class="scene web-scene"><img src="{pre}assets/body.svg" alt=""><span aria-hidden="true">UTOPIA<br><b>NEURAL</b></span></div><h3>{c['webCard']}{arrow()}</h3><p>{c['webLine']}</p></a>
+  </div>
+</section>
 <section class="services wrap" id="services"><div class="service-list">{rows}</div></section>
-<section class="profiles wrap" id="profiles"><nav class="profile-links" aria-label="{'Perfis sociais' if key=='pt' else 'Social profiles'}">{socials}</nav></section>
+<section class="profiles wrap" id="profiles"><h2 class="networks">{c['networks']}</h2><nav class="profile-links" aria-label="{'Perfis sociais' if key=='pt' else 'Social profiles'}">{socials}</nav></section>
 </main>'''+contact(key)+footer(key)
 
 def case(key):
     d=D[key];c=COPY[key];pre='../../' if key=='pt' else '../'
-    return head(key,pre,True)+header(key,True)+f'''<main id="main"><section class="case-hero wrap"><a class="case-back text-link" href="../#work">{arrow('right')}{d['back']}</a><div class="case-hero-top"><h1>{'Fichas web' if key=='pt' else 'Web sheets'}</h1></div><div class="case-heading"><h2>{c['caseHero']}</h2><p>{c['caseHeroBody']}</p></div></section><section class="case-showcase wrap" aria-label="{'Fichas web' if key=='pt' else 'Web character sheets'}"><div class="project-stage case-stage">{project_art(key,pre)}</div><p class="case-image-caption mono">{c['designStudy']}</p></section><section class="case-overview wrap"><div><h2>{c['caseHeading']}</h2><p>{c['caseOverviewBody']}</p></div></section><section class="interactive-section" id="demo"><div class="wrap"><div class="interactive-heading"><div><p class="eyebrow">{c['demoLabel']}</p><h2>{c['demoTitle']}</h2></div><p>{'Escolha um espaço no mapa para adicionar um implante. Dê um nome, anote o que ele faz e ajuste a cibernética para ver como fica.' if key=='pt' else 'Pick a slot on the map to add an implant. Give it a name, note what it does and adjust its cybernetics to see how it fits.'}</p></div><div class="demo implants-only"><iframe class="official-implants" src="{pre}assets/utopia-implants/{'index.html' if key=='pt' else 'en.html'}?v=official-1" title="{'Implantes — ficha oficial UTOPIA' if key=='pt' else 'Implants — official UTOPIA sheet'}" loading="lazy"></iframe></div></div></section></main>'''+contact(key,True)+footer(key,'../index.html')
+    return head(key,pre,True)+header(key,True)+f'''<main id="main"><section class="case-hero wrap"><a class="case-back text-link" href="../#work">{arrow('right')}{d['back']}</a><div class="case-hero-top"><h1>{'Fichas web' if key=='pt' else 'Web sheets'}</h1></div><div class="case-heading"><h2>{c['caseHero']}</h2><p>{c['caseHeroBody']}</p></div><a class="quest demo-link" href="#demo">{c['tryDemo']}{arrow('right')}</a></section><section class="case-showcase wrap" aria-label="{'Fichas web' if key=='pt' else 'Web character sheets'}"><div class="project-stage case-stage">{project_art(key,pre)}</div><p class="case-image-caption mono">{c['designStudy']}</p></section><section class="case-overview wrap"><div><h2>{c['caseHeading']}</h2><p>{c['caseOverviewBody']}</p></div></section><section class="interactive-section" id="demo"><div class="wrap"><div class="interactive-heading"><div><p class="eyebrow">{c['demoLabel']}</p><h2>{c['demoTitle']}</h2></div><p>{'Escolha um espaço no mapa para adicionar um implante. Dê um nome, anote o que ele faz e ajuste a cibernética para ver como fica.' if key=='pt' else 'Pick a slot on the map to add an implant. Give it a name, note what it does and adjust its cybernetics to see how it fits.'}</p></div><div class="demo implants-only"><iframe class="official-implants" src="{pre}assets/utopia-implants/{'index.html' if key=='pt' else 'en.html'}?v=official-1" title="{'Implantes — ficha oficial UTOPIA' if key=='pt' else 'Implants — official UTOPIA sheet'}" loading="lazy"></iframe></div></div></section></main>'''+contact(key,True)+footer(key,'../index.html')
 
 def build():
     for key in D:

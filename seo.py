@@ -10,21 +10,21 @@ BASE = 'https://harley-aguilar.github.io/Huderpg/'
 LANGUAGES = {'en': 'en', 'pt': 'pt-BR'}
 META = {
     'en': {
-        'home': ('Hude — Custom RPG Character Sheets & Systems',
-                 'Custom automated character sheets, original tabletop RPG systems and web sheets by Hude. Find ideas for your table and tell me about your game.'),
-        'case': ('Web Character Sheets for Your RPG — Hude',
-                 'A character sheet that feels like your RPG, right in your browser. Explore Hude’s web sheets and try the interactive UTOPIA implant map.'),
-        'image_alt': 'Hude RPG: custom character sheets and original RPG systems, with examples from the portfolio.',
-        'case_image_alt': 'Hude web character sheets, with an example implant sheet from UTOPIA.',
+        'home': ('Hudeplay — Tabletop RPG Videos, Sheets & Systems',
+                 'Tabletop RPG videos, custom character sheets and original game systems by Hudeplay. Try the Utopia implant map and message me for a quote.'),
+        'case': ('Web Character Sheets for Your RPG — Hudeplay',
+                 'A character sheet that feels like your RPG, right in your browser. Explore Hudeplay’s web sheets and try the interactive UTOPIA implant map.'),
+        'image_alt': 'Hudeplay: custom character sheets and original RPG systems, with examples from the portfolio.',
+        'case_image_alt': 'Hudeplay web character sheets, with an example implant sheet from UTOPIA.',
         'home_name': 'Home', 'case_name': 'Web character sheets',
     },
     'pt': {
-        'home': ('Hude — Fichas Automáticas e Sistemas de RPG',
-                 'Fichas automáticas personalizadas, sistemas autorais de RPG de mesa e fichas web. Conheça o trabalho do Hude e me conte sua ideia para a sua mesa.'),
-        'case': ('Fichas Web Personalizadas para seu RPG — Hude',
-                 'Uma ficha com a cara do seu RPG, direto no navegador. Conheça as fichas web do Hude e experimente o mapa de implantes interativo de UTOPIA.'),
-        'image_alt': 'Hude RPG: fichas personalizadas e sistemas autorais de RPG, com exemplos do portfólio.',
-        'case_image_alt': 'Fichas web do Hude, com um exemplo de ficha de implantes de UTOPIA.',
+        'home': ('Hudeplay — Vídeos, Fichas e Sistemas de RPG',
+                 'Vídeos de RPG de mesa, fichas automáticas e sistemas personalizados do Hudeplay. Teste a ficha web de Utopia e peça um orçamento por mensagem.'),
+        'case': ('Fichas Web Personalizadas para seu RPG — Hudeplay',
+                 'Uma ficha com a cara do seu RPG, direto no navegador. Conheça as fichas web do Hudeplay e experimente o mapa de implantes interativo de UTOPIA.'),
+        'image_alt': 'Hudeplay: fichas personalizadas e sistemas autorais de RPG, com exemplos do portfólio.',
+        'case_image_alt': 'Fichas web do Hudeplay, com um exemplo de ficha de implantes de UTOPIA.',
         'home_name': 'Início', 'case_name': 'Fichas web',
     },
 }
@@ -41,13 +41,13 @@ def sharing_image(key, case=False):
 def structured_data(key, case=False):
     title, description = META[key]['case' if case else 'home']
     url = page_url(key, case)
-    person = {'@type': 'Person', '@id': BASE + '#hude', 'name': 'Hude',
+    person = {'@type': 'Person', '@id': BASE + '#hude', 'name': 'Hudeplay',
               'alternateName': 'Harley Aguilar', 'url': BASE,
               'sameAs': ['https://www.youtube.com/@Hudezin',
                          'https://www.instagram.com/_huderpg_/',
                          'https://www.tiktok.com/@hudeplay']}
     website = {'@type': 'WebSite', '@id': BASE + '#website', 'url': BASE,
-               'name': 'Hude RPG', 'inLanguage': list(LANGUAGES.values()),
+               'name': 'Hudeplay', 'inLanguage': list(LANGUAGES.values()),
                'publisher': {'@id': person['@id']}}
     page = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url,
             'name': title, 'description': description, 'inLanguage': LANGUAGES[key],
@@ -78,8 +78,8 @@ def metadata(key, case=False, not_found=False):
     title, description = data['case' if case else 'home']
     url = page_url(key, case)
     if not_found:
-        return ('<title>Page not found — Hude RPG</title>'
-                '<meta name="description" content="This page could not be found. Head back to Hude’s RPG portfolio.">'
+        return ('<title>Page not found — Hudeplay</title>'
+                '<meta name="description" content="This page could not be found. Head back to Hudeplay’s RPG portfolio.">'
                 '<meta name="robots" content="noindex,follow">'
                 f'<link rel="canonical" href="{BASE}404.html">'), ''
     locale = 'pt_BR' if key == 'pt' else 'en_US'
@@ -97,7 +97,7 @@ def metadata(key, case=False, not_found=False):
 <link rel="alternate" hreflang="x-default" href="{page_url('en', case)}">
 <link rel="sitemap" type="application/xml" href="{BASE}sitemap.xml">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Hude RPG">
+<meta property="og:site_name" content="Hudeplay">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{url}">

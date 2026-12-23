@@ -1,0 +1,65 @@
+name: Hudeplay responsive checks
+on:
+  push:
+    branches: [qa/hudeplay-responsive]
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check generated pages
+        run: |
+          node --check assets/app.js
+          python check_site.py
+          python check_seo.py
+          python build.py
+          python check_site.py
+          python check_seo.py
+          git diff --stat
+          git diff --exit-code -- '*.html' | cut -c1-240
+      - name: Check mobile and desktop in Chrome
+        if: always()
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m http.server 8123 --bind 127.0.0.1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              browser = p.chromium.launch(channel='chrome')
+              for w in [320,375,390,650,768,1024,1440]:
+                  tab = browser.new_page(viewport={'width':w,'height':880},reduced_motion='reduce')
+                  errors=[]
+                  tab.on('pageerror',lambda exc: errors.append(str(exc)))
+                  for path in ['pt/','']:
+                      tab.goto('http://127.0.0.1:8123/'+path)
+                      tab.evaluate('document.fonts.ready')
+                      assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path)
+                      assert tab.locator('.companion img').first.evaluate('e=>e.naturalWidth>0')
+                      tab.locator('[data-roll-hude]').click()
+                      assert '1d20' in tab.locator('output').inner_text()
+                      tab.locator('.nav-contact').first.click()
+                      assert tab.locator('#contact-dialog').is_visible()
+                      tab.locator('[data-close-contact]').click()
+                      tab.locator('#sheets summary').click()
+                      tab.locator('.project-paths a').first.click()
+                      assert tab.locator('#sheets').evaluate('el=>el.open')
+                      tab.locator('[data-gallery]').first.click()
+                      assert tab.locator('#image-dialog').is_visible()
+                      tab.keyboard.press('Escape')
+                      tab.locator('.project-paths a').last.click()
+                      tab.wait_for_url('**/utopia.html#demo')
+                      tab.frame_locator('iframe').locator('.content').wait_for(timeout=8000)
+                      assert tab.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,path,'utopia')
+                      print('PASS',w,path)
+                  assert not errors,errors
+                  tab.close()
+              browser.close()
+          PY
